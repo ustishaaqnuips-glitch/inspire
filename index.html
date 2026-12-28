@@ -1810,6 +1810,9 @@ body.celebrating #celeb{z-index:100001}   /* the daily-reading fireworks play ov
 <script src="celebrate.js"></script>
 <script src="daygoal.js"></script>
 <script src="sync.js"></script>
-<!-- GoatCounter: counts visits to the menu page (no cookies, nothing personal). Only on the website, not inside the Android app -->
+<!-- GoatCounter: counts Inspire's visitors (no cookies, nothing personal) -->
+<script>if (/\.github\.io$/.test(location.hostname)) { const P = '/inspire/visitors', K = 'insp.counted'; let seen = false; try { seen = !!localStorage.getItem(K); } catch (e) {}   // each phone, tablet or computer is counted once
+  fetch('https://zax1972.goatcounter.com/counter/' + encodeURIComponent(P) + '.json').then((r) => r.ok ? r.json() : null).catch(() => null).then((j) => { const n = Math.max(1, parseInt(String((j && j.count) || '0').replace(/\D/g, ''), 10) || 0), el = document.getElementById('hubCount'); if (el) { el.textContent = '👁️ ' + n.toLocaleString('en-GB') + (n === 1 ? ' visitor' : ' visitors') + ' to this website'; el.hidden = false; } });
+  if (!seen) { window.goatcounter = { path: P, title: 'Inspire visitors' }; const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://zax1972.goatcounter.com/count'; g.onload = () => { try { localStorage.setItem(K, '1'); } catch (e) {} }; document.head.appendChild(g); } }</script>
 </body>
 </html>
